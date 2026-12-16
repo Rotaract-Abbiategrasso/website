@@ -1,0 +1,111 @@
+/* Vetrina della ruota 3D del club */
+.ruota {
+	--diametro: min(94vw, clamp(21rem, 55svh, 34rem));
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	text-align: center;
+	padding: clamp(2rem, 5svh, 4rem) 0 clamp(2.5rem, 6svh, 4.5rem);
+	font-family: var(--font-heading);
+	color: white;
+	background: radial-gradient(ellipse 52% 85% at 50% 40%, #254e80, transparent 93%),
+		linear-gradient(165deg, #102d54, #071933 80%);
+}
+.ruota__scena {
+	display: grid;
+	grid-template-columns: 1fr var(--diametro) 1fr;
+	align-items: center;
+	width: min(100%, 70rem);
+	margin: auto;
+}
+.ruota__dettaglio {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	font-size: 0.78rem;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	font-weight: 600;
+	color: #f9d59b;
+	white-space: nowrap;
+}
+.ruota__dettaglio:first-child { flex-direction: row-reverse; }
+.ruota__dettaglio::before {
+	content: '';
+	height: 1px;
+	width: min(6.5vw, 6rem);
+	background: linear-gradient(to left, transparent, #e4bb77);
+}
+.ruota__dettaglio:first-child::before { transform: scaleX(-1); }
+.ruota__modello {
+	position: relative;
+	width: 100%;
+	aspect-ratio: 1;
+	border: none;
+	padding: 0;
+	border-radius: 50%;
+	user-select: none;
+	background: transparent;
+	color: inherit;
+	-webkit-tap-highlight-color: transparent;
+}
+.ruota__modello:enabled { touch-action: pan-y pinch-zoom; cursor: grab; }
+.ruota__modello:enabled:active { cursor: grabbing; }
+.ruota__modello::before {
+	content: '';
+	position: absolute;
+	bottom: -1%;
+	left: 16%;
+	width: 68%;
+	height: 7%;
+	transform: scale(var(--ombra, 1));
+	background: radial-gradient(closest-side, #020b24a3, transparent);
+}
+.ruota__modello img, .ruota__modello canvas {
+	position: absolute;
+	width: 100%;
+	height: 100%;
+	inset: 0;
+	pointer-events: none;
+}
+.ruota--pronta .ruota__modello img { visibility: hidden; }
+.ruota h2 {
+	font-size: clamp(1.75rem, 3.8vw, 3.25rem);
+	line-height: 1.08;
+	color: white;
+	letter-spacing: -0.025em;
+	margin: clamp(1.75rem, 4vh, 3rem) 0 0;
+}
+.ruota__azioni {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 1rem;
+	color: #dee9fb;
+	font-size: 0.9rem;
+	visibility: hidden;
+}
+.ruota--pronta .ruota__azioni { visibility: visible; }
+.ruota__pausa {
+	background: #ffffff0f;
+	border-radius: 50%;
+	border: 1px solid #ffffff59;
+	width: 2.6rem;
+	height: 2.6rem;
+	color: white;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+	margin-left: 0.5rem;
+	transition: background 180ms;
+}
+.ruota__pausa:hover { background: #ffffff30; }
+.ruota__pausa.ferma .pausa, .ruota__pausa:not(.ferma) .avvia { display: none; }
+@media (max-width: 62rem) {
+	.ruota__scena { display: block; width: var(--diametro); }
+	.ruota__dettaglio { display: none; }
+}
+@media (max-width: 42rem) {
+	.ruota h2 { font-size: clamp(1.5rem, 7.6vw, 2rem); max-width: 15ch; margin-inline: auto; }
+}

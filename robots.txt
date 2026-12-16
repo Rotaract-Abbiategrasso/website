@@ -1,0 +1,7 @@
+# Rotaract Club Abbiategrasso
+User-agent: *
+Allow: /
+# Pagina Interact non ancora pubblicata
+Disallow: /interact.html
+
+Sitemap: https://www.rtcabbiategrasso.org/sitemap.xml
